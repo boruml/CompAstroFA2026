@@ -33,14 +33,14 @@ def main():
 
     args = parser.parse_args()
 
-
+    # Initial conditions (x, y, dx/dt, dy/dt)
     initial_conditions = [1.0, 0.0, 0.0, 1.0]
 
-
+    # Time interval
     t_span = (0.0, args.tmax)
     t_eval = np.linspace(0.0, args.tmax, args.npoints)
 
-
+    # Solving the differential equations
     solution = solve_ivp(
         equations,
         t_span,
@@ -55,11 +55,11 @@ def main():
     if not solution.success:
         raise RuntimeError(solution.message)
 
-
+    # Extracting coordinates
     x = solution.y[0]
     y = solution.y[1]
 
-
+    # Plotting the orbit
     plt.figure(figsize=(8, 8))
     plt.plot(x, y, "b-", linewidth=1.5, label="Orbit")
     plt.plot(1, 0, "ro", label="Initial position")
