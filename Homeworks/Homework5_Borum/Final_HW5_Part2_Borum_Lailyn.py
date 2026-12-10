@@ -14,7 +14,7 @@ N_center = 2.5e26            # electron density (cm^-3)
 scale_height = 0.096 * R_sun
 
 
-# Main program and argparse
+# Main program #
 
 def main():
 
