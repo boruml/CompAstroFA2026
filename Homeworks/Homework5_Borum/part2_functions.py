@@ -3,6 +3,18 @@ import matplotlib.pyplot as plt
 import time
 
 
+# Physical constants
+
+c = 2.99792458e8             # speed of light (m/s)
+sigma_T = 6.652e-25          # thompson cross-section (cm^2)
+
+R_sun = 696340e3             # solar radius (m)
+R_edge = 0.9 * R_sun
+
+N_center = 2.5e26            # electron density (cm^-3)
+scale_height = 0.096 * R_sun
+
+
 # Solar density and diffusion coefficient
 
 def electron_density(r):
@@ -20,7 +32,7 @@ def mean_free_path(r):
 
 def diffusion_coefficient(r):
 
-    return C * mean_free_path(r) / 3.0
+    return c * mean_free_path(r) / 3.0
 
 
 # Constant-density Monte Carlo calibration
@@ -112,9 +124,7 @@ def calibrate_transport(rng, number_of_photons):
     return times
 
 
-# --------------------------------------------------
 # Part 2: Solar photon diffusion
-# --------------------------------------------------
 
 def simulate_solar_photon(rng, eta=0.05,
                           max_steps=1000000):
@@ -182,9 +192,7 @@ def simulate_solar_photon(rng, eta=0.05,
     return np.nan, max_steps
 
 
-# --------------------------------------------------
 # Part 3: Run solar ensemble
-# --------------------------------------------------
 
 def simulate_solar(rng, number_of_photons, eta):
 
